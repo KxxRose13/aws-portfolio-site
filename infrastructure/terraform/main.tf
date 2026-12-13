@@ -36,7 +36,7 @@ resource "aws_lambda_function" "visitor_counter" {
   function_name = "PortfolioVisitorCounterFunction"
   filename      = "${path.module}/../../backend/portfolio-lambda.zip"
 
-  role = "arn:aws:iam::729005488068:role/service-role/PortfolioVisitorCounterFunction-role-qvcljxfc"
+  role = aws_iam_role.lambda_execution.arn
 
   runtime = "python3.14"
   handler = "lambda_function.lambda_handler"
